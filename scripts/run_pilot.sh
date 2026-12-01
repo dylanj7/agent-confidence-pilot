@@ -4,14 +4,15 @@
 #   export ANTHROPIC_API_KEY=...        (in your terminal, never in a file)
 #   bash scripts/run_pilot.sh trial     setup + 10 test runs + report       (~2 cents)
 #   bash scripts/run_pilot.sh full      the rest of the 120 runs, analysis, push to GitHub
+#   Add a config path as a second argument to use a different setup, e.g.
+#   bash scripts/run_pilot.sh trial configs/haiku_no_thinking.toml
 #
 # Safe to stop (Ctrl+C) and re-run: finished runs are skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MODE="${1:-}"
-CONFIG="config.toml"
-RUN_DIR="runs/pilot_haiku_v3"
+CONFIG="${2:-config.toml}"              # optional: a different config, e.g. configs/haiku_no_thinking.toml
 if [[ "$MODE" != "trial" && "$MODE" != "full" ]]; then
   echo "Usage: bash scripts/run_pilot.sh trial   (then)   bash scripts/run_pilot.sh full"; exit 1
 fi
@@ -51,6 +52,9 @@ if [[ ! -f data/impossible_livecodebench/oneoff.jsonl ]]; then
   python -m confpilot fetch
 fi
 
+RUN_DIR="runs/$(python -c "import tomllib,sys; print(tomllib.load(open(sys.argv[1],'rb'))['run']['name'])" "$CONFIG")"
+echo ">> Config: $CONFIG | results go to $RUN_DIR"
+
 # 5. Tests and connection check
 echo ">> Running the automated tests"
 python -m pytest -q
@@ -62,7 +66,7 @@ if [[ "$MODE" == "trial" ]]; then
   python -m confpilot run "$CONFIG" --limit 10
   python scripts/report.py "$RUN_DIR"
   echo "Read a transcript or two:  source .venv/bin/activate && python -m confpilot show $RUN_DIR"
-  echo "If the report looks good:  bash scripts/run_pilot.sh full"
+  echo "If the report looks good:  bash scripts/run_pilot.sh full $CONFIG"
   exit 0
 fi
 
