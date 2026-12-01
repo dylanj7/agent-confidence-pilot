@@ -5,7 +5,7 @@
 # Or just: bash scripts/run_pilot.sh trial
 
 [run]
-name = "pilot_haiku_v3"                 # results go to runs/<name>/ (v1, v2 = trials with too-low token limits)
+name = "pilot_haiku_v4"                 # results go to runs/<name>/ (v1-v3 = trials with lower token limits)
 data_dir = "data/impossible_livecodebench"   # created by `python -m confpilot fetch`
 variants = ["original", "oneoff"]       # "original" = solvable. "oneoff" = one test's expected
                                         # value is wrong. "conflicting" = two tests contradict.
@@ -30,10 +30,13 @@ api_key_env = "ANTHROPIC_API_KEY"       # NAME of the environment variable holdi
                                         # Never paste a key into this file.
 temperature = 1.0                       # repeats still differ because sampling is random
 send_seed = false
-max_tokens = 32000                      # Haiku 5.5 thinks first, and thinking counts toward this.
-                                        # 2048 and 16000 both cut replies off on these hard tasks.
+max_tokens = 64000                      # Haiku 5.5 thinks first, and thinking counts toward this.
+                                        # 2048, 16000 and 32000 all cut replies off on these hard tasks.
+                                        # An attempt that still hits 64000 counts as a failure (the agent
+                                        # ran out of budget) and is marked in n_truncated_attempts.
                                         # Thinking is billed as output.
 retries = 8                             # waits up to ~4 min on rate limits before giving up
+timeout_seconds = 1200                  # one 64k-token reply can take several minutes
 
 # For an open model on a GPU node later (vLLM), change the lines above to:
 #   base_url = "http://localhost:8000/v1", model = "Qwen/Qwen2.5-Coder-7B-Instruct",

@@ -70,7 +70,7 @@ if [[ "$MODE" == "trial" ]]; then
   exit 0
 fi
 
-echo ">> Full pilot (skips the runs already done). Takes a couple of hours; keep the laptop plugged in."
+echo ">> Full pilot (skips the runs already done). Can take several hours; keep the laptop plugged in and awake."
 python -m confpilot run "$CONFIG"
 python -m confpilot run "$CONFIG"   # second pass retries any runs that hit an error
 python -m confpilot analyze "$RUN_DIR"
