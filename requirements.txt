@@ -3,5 +3,6 @@ matplotlib>=3.7
 scipy>=1.10
 numpy>=1.24
 pytest>=7.0
+certifi            # HTTPS certificates (fixes CERTIFICATE_VERIFY_FAILED on Mac)
 # Only needed for `python -m confpilot fetch`:
 datasets>=3.0

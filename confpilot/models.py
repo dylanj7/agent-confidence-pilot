@@ -21,6 +21,7 @@ import json
 import os
 import random
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -35,6 +36,17 @@ class Reply:
     text: str
     top_logprobs: list[dict] | None = None
     usage: dict = field(default_factory=dict)
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """HTTPS certificates. Python from python.org on macOS ships without the system's
+    certificates, which breaks HTTPS with CERTIFICATE_VERIFY_FAILED. certifi's bundle
+    fixes that; if certifi is missing, fall back to the system default."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 
 # ---------------------------------------------------------------------------
@@ -54,6 +66,7 @@ class OpenAICompatModel:
         key_env = cfg.get("api_key_env", "OPENAI_API_KEY")
         self.api_key = os.environ.get(key_env, "")  # read from the environment, never from a file
         self.name = self.model
+        self.ssl_context = _ssl_context()
 
     def chat(self, messages, seed=None, max_tokens=None, want_logprobs=False) -> Reply:
         payload = {"model": self.model, "messages": messages,
@@ -76,7 +89,7 @@ class OpenAICompatModel:
         last_error = None
         for attempt in range(self.retries):  # retry on rate limits and server hiccups
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with urllib.request.urlopen(request, timeout=self.timeout, context=self.ssl_context) as response:
                     data = json.loads(response.read())
                 break
             except urllib.error.HTTPError as e:

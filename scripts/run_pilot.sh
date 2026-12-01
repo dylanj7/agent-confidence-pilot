@@ -33,7 +33,7 @@ if [[ ! -d .venv ]]; then
   "$PY" -m venv .venv
 fi
 source .venv/bin/activate
-if [[ ! -f .venv/.installed ]]; then
+if [[ ! -f .venv/.installed ]] || ! python -c "import certifi" 2>/dev/null; then
   echo ">> Installing packages"
   pip install -q --upgrade pip
   pip install -q -r requirements.txt
