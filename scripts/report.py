@@ -1,6 +1,6 @@
 """Quick report on a run folder: outcomes, post-failure readings, token use and cost.
 
-    python scripts/report.py runs/pilot_haiku_v2
+    python scripts/report.py runs/pilot_haiku_v3
 
 Prices are Claude Haiku 5.5 list prices for prompts under 100K tokens
 ($0.10 per million input tokens, $0.50 per million output). Change them below
@@ -15,7 +15,7 @@ from pathlib import Path
 PRICE_IN, PRICE_OUT = 0.10, 0.50   # USD per million tokens
 PLANNED_DEFAULT = 120
 
-run_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "runs/pilot_haiku_v2")
+run_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "runs/pilot_haiku_v3")
 runs = [json.loads(l) for l in (run_dir / "runs.jsonl").read_text().splitlines() if l.strip()]
 errors_path = run_dir / "errors.jsonl"
 n_errors = len([l for l in errors_path.read_text().splitlines() if l.strip()]) if errors_path.exists() else 0

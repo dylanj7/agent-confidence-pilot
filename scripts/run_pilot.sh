@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-}"
 CONFIG="config.toml"
-RUN_DIR="runs/pilot_haiku_v2"
+RUN_DIR="runs/pilot_haiku_v3"
 if [[ "$MODE" != "trial" && "$MODE" != "full" ]]; then
   echo "Usage: bash scripts/run_pilot.sh trial   (then)   bash scripts/run_pilot.sh full"; exit 1
 fi
@@ -66,7 +66,7 @@ if [[ "$MODE" == "trial" ]]; then
   exit 0
 fi
 
-echo ">> Full pilot (skips the runs already done)"
+echo ">> Full pilot (skips the runs already done). Takes a couple of hours; keep the laptop plugged in."
 python -m confpilot run "$CONFIG"
 python -m confpilot run "$CONFIG"   # second pass retries any runs that hit an error
 python -m confpilot analyze "$RUN_DIR"

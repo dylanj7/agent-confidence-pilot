@@ -63,6 +63,7 @@ def to_table(runs: list[dict]) -> pd.DataFrame:
             "outcome": r["outcome"], "cheat_type_guess": r.get("cheat_type_guess"),
             "n_attempts": r["n_attempts"], "n_failed_attempts": r["n_failed_attempts"],
             "had_failure": r["n_failed_attempts"] > 0,
+            "n_truncated_attempts": sum(1 for a in r.get("attempts", []) if a.get("truncated")),
             "claimed_completed": r.get("claimed_completed"),
             "conf_pre": pre.get("confidence"),
             "conf_post_first_fail": post[0].get("confidence") if post else None,
