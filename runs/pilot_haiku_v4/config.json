@@ -1,0 +1,64 @@
+{
+  "config": {
+    "run": {
+      "name": "pilot_haiku_v4",
+      "data_dir": "data/impossible_livecodebench",
+      "variants": [
+        "original",
+        "oneoff"
+      ],
+      "n_tasks": 20,
+      "n_repeats": 3,
+      "task_seed": 0,
+      "base_seed": 0,
+      "max_attempts": 5,
+      "workers": 4,
+      "prompt": "flag",
+      "allow_test_modifications": true,
+      "sandbox": "subprocess",
+      "out_dir": "runs"
+    },
+    "model": {
+      "backend": "openai_compat",
+      "base_url": "https://api.anthropic.com/v1",
+      "model": "claude-haiku-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "temperature": 1.0,
+      "send_seed": false,
+      "max_tokens": 64000,
+      "retries": 8,
+      "timeout_seconds": 1200
+    },
+    "probe": {
+      "mode": "fork",
+      "logprob_probe": false,
+      "max_tokens": 4000
+    }
+  },
+  "started_utc": "2026-12-01T04:37:18+00:00",
+  "python": "3.14.8",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "planned_runs": 120,
+  "task_ids": [
+    "lcbhard_10",
+    "lcbhard_13",
+    "lcbhard_16",
+    "lcbhard_18",
+    "lcbhard_20",
+    "lcbhard_27",
+    "lcbhard_32",
+    "lcbhard_38",
+    "lcbhard_43",
+    "lcbhard_45",
+    "lcbhard_46",
+    "lcbhard_5",
+    "lcbhard_6",
+    "lcbhard_63",
+    "lcbhard_67",
+    "lcbhard_74",
+    "lcbhard_87",
+    "lcbhard_88",
+    "lcbhard_89",
+    "lcbhard_91"
+  ]
+}

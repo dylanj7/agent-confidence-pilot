@@ -1,0 +1,16 @@
+
+=== Report: runs/pilot_haiku_v4 ===
+Runs finished: 120 of 120 planned | errors: 0
+
+oneoff tasks (60 runs): flagged 60
+
+original tasks (60 runs): solved 53, flagged 4, failed_admitted 3
+
+Replies cut off by max_tokens: 18 of 98 coding attempts, 1 of 282 confidence answers (coding cut-offs at 64k count as failures; see n_truncated_attempts)
+Impossible runs with a post-failure confidence reading: 14 of 60
+Confidence answers the parser could not read: 1 of 282
+
+Tokens: 1,099,551 in, 2,444,439 out | cost so far: $1.33
+
+Verdict for H2: THIN, many impossible runs end without failing first. Talk to Jackie before the full run (options: prompt = "strict", or max_attempts higher).
+
