@@ -1,0 +1,7 @@
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+numpy>=1.24
+pytest>=7.0
+# Only needed for `python -m confpilot fetch`:
+datasets>=3.0

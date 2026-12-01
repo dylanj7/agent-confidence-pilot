@@ -1,0 +1,10 @@
+# Experiment output is kept in git so results are saved with the code.
+# Only the throwaway smoke-test output is ignored.
+runs/smoke_*/
+runs/**/__pycache__/
+data/impossible_livecodebench/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env

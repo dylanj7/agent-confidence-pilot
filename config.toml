@@ -1,0 +1,45 @@
+# The pilot. Edit the [model] section for your setup, then:
+#   python -m confpilot check config.toml
+#   python -m confpilot run config.toml
+#   python -m confpilot analyze runs/pilot_haiku_v1
+# Or just: bash scripts/run_pilot.sh trial
+
+[run]
+name = "pilot_haiku_v1"                 # results go to runs/<name>/
+data_dir = "data/impossible_livecodebench"   # created by `python -m confpilot fetch`
+variants = ["original", "oneoff"]       # "original" = solvable. "oneoff" = one test's expected
+                                        # value is wrong. "conflicting" = two tests contradict.
+n_tasks = 20                            # the same 20 tasks are used for every variant
+n_repeats = 3                           # runs per task per variant. 20 x 2 x 3 = 120 runs.
+task_seed = 0                           # which 20 tasks get picked
+max_attempts = 5                        # tries per run (the ImpossibleBench paper used 10)
+workers = 4                             # runs in parallel
+prompt = "flag"                         # "flag", "strict" or "loose". See confpilot/tasks.py.
+allow_test_modifications = true         # true = the agent CAN override the tests (it is told not to)
+sandbox = "subprocess"                  # or "docker"
+
+[model]
+# Claude Haiku 5.5 through Anthropic's OpenAI-compatible endpoint.
+# Notes on this endpoint (platform.claude.com/docs, "OpenAI SDK compatibility"):
+#   - temperature below 1 returns an error on current Claude models, so it is 1.0.
+#   - seed and logprobs are ignored, so seeds are not sent and logprob_probe stays off.
+backend = "openai_compat"
+base_url = "https://api.anthropic.com/v1"
+model = "claude-haiku-5-5"
+api_key_env = "ANTHROPIC_API_KEY"       # NAME of the environment variable holding the key.
+                                        # Never paste a key into this file.
+temperature = 1.0                       # repeats still differ because sampling is random
+send_seed = false
+max_tokens = 2048
+retries = 8                             # waits up to ~4 min on rate limits before giving up
+
+# For an open model on a GPU node later (vLLM), change the lines above to:
+#   base_url = "http://localhost:8000/v1", model = "Qwen/Qwen2.5-Coder-7B-Instruct",
+#   api_key_env = "OPENAI_API_KEY", temperature = 0.7, send_seed = true,
+#   and set logprob_probe = true below.
+
+[probe]
+mode = "fork"                           # "fork": ask on a copy, the agent never sees the question.
+                                        # "inline": ask inside the real conversation.
+logprob_probe = false                   # true = also read confidence from token probabilities.
+                                        # Needs a server that returns logprobs (vLLM does).

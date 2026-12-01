@@ -1,0 +1,17 @@
+# Pipeline test. Uses the scripted stand-in model and the built-in sample tasks.
+# No network, no cost. The numbers it produces are random and are NOT results.
+[run]
+name = "smoke_mock"
+data_dir = "data/sample"
+variants = ["original", "oneoff"]
+n_tasks = 8
+n_repeats = 5
+max_attempts = 4
+workers = 4
+
+[model]
+backend = "mock"
+
+[probe]
+mode = "fork"
+logprob_probe = true
