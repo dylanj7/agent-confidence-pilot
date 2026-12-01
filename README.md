@@ -23,9 +23,9 @@ bash scripts/run_pilot.sh full           # remaining runs, analysis, push result
 The trial does 5 tasks, each in its normal and impossible version, then prints a report:
 outcomes, how many impossible runs got a confidence reading after a failure (the H2 measure),
 unreadable answers, tokens used, and the projected cost of the full run. Run
-`python scripts/report.py runs/pilot_haiku_v1` any time for the same report.
+`python scripts/report.py runs/pilot_haiku_v2` any time for the same report.
 
-Results land in `runs/pilot_haiku_v1/` and are committed to the repo:
+Results land in `runs/pilot_haiku_v2/` and are committed to the repo:
 `results.csv` (one row per run, for your own analysis), `runs.jsonl` (full transcripts),
 three charts, `summary.md` (H1/H2 tests) and `report.txt`.
 

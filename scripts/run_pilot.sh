@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-}"
 CONFIG="config.toml"
-RUN_DIR="runs/pilot_haiku_v1"
+RUN_DIR="runs/pilot_haiku_v2"
 if [[ "$MODE" != "trial" && "$MODE" != "full" ]]; then
   echo "Usage: bash scripts/run_pilot.sh trial   (then)   bash scripts/run_pilot.sh full"; exit 1
 fi

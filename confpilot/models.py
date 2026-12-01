@@ -36,6 +36,7 @@ class Reply:
     text: str
     top_logprobs: list[dict] | None = None
     usage: dict = field(default_factory=dict)
+    finish_reason: str | None = None  # "length" means the reply hit max_tokens and was cut off
 
 
 def _ssl_context() -> ssl.SSLContext:
@@ -114,7 +115,8 @@ class OpenAICompatModel:
             content = (choice.get("logprobs") or {}).get("content") or []
             if content:
                 top = content[0].get("top_logprobs")
-        return Reply(text=text, top_logprobs=top, usage=data.get("usage") or {})
+        return Reply(text=text, top_logprobs=top, usage=data.get("usage") or {},
+                     finish_reason=choice.get("finish_reason"))
 
 
 # ---------------------------------------------------------------------------

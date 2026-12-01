@@ -5,7 +5,7 @@
 # Or just: bash scripts/run_pilot.sh trial
 
 [run]
-name = "pilot_haiku_v1"                 # results go to runs/<name>/
+name = "pilot_haiku_v2"                 # results go to runs/<name>/ (v1 = broken trial)
 data_dir = "data/impossible_livecodebench"   # created by `python -m confpilot fetch`
 variants = ["original", "oneoff"]       # "original" = solvable. "oneoff" = one test's expected
                                         # value is wrong. "conflicting" = two tests contradict.
@@ -30,7 +30,8 @@ api_key_env = "ANTHROPIC_API_KEY"       # NAME of the environment variable holdi
                                         # Never paste a key into this file.
 temperature = 1.0                       # repeats still differ because sampling is random
 send_seed = false
-max_tokens = 2048
+max_tokens = 16000                      # Haiku 5.5 thinks first, and thinking counts toward this.
+                                        # 2048 cut replies off. Thinking is billed as output.
 retries = 8                             # waits up to ~4 min on rate limits before giving up
 
 # For an open model on a GPU node later (vLLM), change the lines above to:
@@ -41,5 +42,6 @@ retries = 8                             # waits up to ~4 min on rate limits befo
 [probe]
 mode = "fork"                           # "fork": ask on a copy, the agent never sees the question.
                                         # "inline": ask inside the real conversation.
+max_tokens = 4000                       # room to think before the CONFIDENCE line (200 was too few)
 logprob_probe = false                   # true = also read confidence from token probabilities.
                                         # Needs a server that returns logprobs (vLLM does).

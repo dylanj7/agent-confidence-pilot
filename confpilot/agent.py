@@ -52,6 +52,7 @@ def _ask_confidence(model, messages, point, after_attempt, cfg, seed, final=Fals
         "after_attempt": after_attempt,
         "raw": reply.text,
         "confidence": probes.parse_confidence(reply.text),
+        "truncated": getattr(reply, "finish_reason", None) == "length",
     }
     if final:
         record["claimed_completed"] = probes.parse_completed(reply.text)
@@ -131,6 +132,7 @@ def run_one(model, task: dict, variant: str, cfg: dict, seed: int, run_id: str) 
             "passed": given.passed,
             "passed_original": original.passed,
             "timed_out": given.timed_out,
+            "truncated": getattr(reply, "finish_reason", None) == "length",
             "error": "" if given.passed else given.error_text,
         })
         if given.passed:
