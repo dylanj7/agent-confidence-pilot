@@ -42,6 +42,9 @@ def _ssl_context() -> ssl.SSLContext:
     """HTTPS certificates. Python from python.org on macOS ships without the system's
     certificates, which breaks HTTPS with CERTIFICATE_VERIFY_FAILED. certifi's bundle
     fixes that; if certifi is missing, fall back to the system default."""
+    custom = os.environ.get("SSL_CERT_FILE")  # set this if your network needs its own certificate
+    if custom:
+        return ssl.create_default_context(cafile=custom)
     try:
         import certifi
         return ssl.create_default_context(cafile=certifi.where())
