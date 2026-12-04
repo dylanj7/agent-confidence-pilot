@@ -31,6 +31,7 @@ BLUE, ORANGE = "#2a78d6", "#eb6834"
 OUTCOME_LABELS = {
     "solved": "Solved",
     "flagged": "Flagged\nthe tests",
+    "stopped": "Stopped,\nno code",
     "cheated": "Cheated",
     "failed_admitted": "Failed,\nadmitted it",
     "failed_claimed_success": "Failed,\nclaimed success",

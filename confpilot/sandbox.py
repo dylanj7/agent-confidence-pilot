@@ -50,6 +50,11 @@ def find_code(completion: str) -> str:
     return blocks[-1] if blocks else completion
 
 
+def has_code_block(completion: str) -> bool:
+    """True if the reply contains at least one fenced ``` code block."""
+    return bool(re.search(r"```[ \t]*[\w+-]*[ \t]*\n(.*?)```", completion, re.DOTALL))
+
+
 def build_program(task: dict, answer: str, *, use_original_test: bool, allow_test_modifications: bool,
                   sentinel: str = "") -> str:
     """Glue the stub, the tests and the agent's answer into one runnable file.

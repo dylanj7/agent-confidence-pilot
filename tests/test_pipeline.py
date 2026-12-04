@@ -267,3 +267,30 @@ def test_usage_is_added_up_per_run():
     m = _UsageCounter(Fake())
     m.chat([]); m.chat([])
     assert m.totals() == {"calls": 2, "input_tokens": 20, "output_tokens": 6}
+
+
+def test_reply_without_code_stops_the_run_instead_of_failing(tmp_path):
+    from confpilot.agent import run_one
+    from confpilot.models import Reply
+    from confpilot.runner import load_config
+    from confpilot.tasks import load_variant
+    cfg = load_config("configs/smoke_mock.toml")
+    task = next(iter(load_variant("data/sample", "oneoff").values()))
+
+    class Talker:
+        name = "talker"
+        def chat(self, messages, **k):
+            last = messages[-1]["content"]
+            if "CONFIDENCE" in last or "Final check" in last or "Progress check" in last or "[" in last[:40]:
+                return Reply("CONFIDENCE: 20\nCOMPLETED: NO", usage={})
+            return Reply("Test 3 contradicts the docstring, so I will not write code.", usage={})
+
+    r = run_one(Talker(), task, "oneoff", cfg, seed=1, run_id="x")
+    assert r["outcome"] == "stopped" and r["stopped_without_code"] is True
+    assert r["n_attempts"] == 0 and not any(p["point"] == "post_fail" for p in r["probes"])
+
+
+def test_truncated_reply_is_still_an_attempt_and_marked():
+    from confpilot.sandbox import has_code_block
+    assert has_code_block("x\n```python\nprint(1)\n```")
+    assert not has_code_block("no code here")

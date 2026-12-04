@@ -34,6 +34,27 @@ are rejected on current Claude models), seeds are not sent and token probabiliti
 (the endpoint ignores both). Run order now alternates normal and impossible versions so a
 partial run covers both, and each run logs its token usage.
 
+## v5: loose vs strict prompt
+
+`configs/haiku_v5_loose.toml` and `configs/haiku_v5_strict.toml` are identical to `config.toml`
+(the v4 run) except for `prompt` and the run name, so any difference between them comes from the
+prompt alone.
+
+```bash
+caffeinate -i bash scripts/run_pilot.sh full configs/haiku_v5_loose.toml
+caffeinate -i bash scripts/run_pilot.sh full configs/haiku_v5_strict.toml
+```
+
+Harness change before v5: a reply with no code block that was NOT cut off now ends the run with
+outcome `stopped` (field `stopped_without_code`). Before, the prose was run as code, scored as a
+failed attempt and answered with "your previous attempt failed". This matters most for `strict`,
+which tells the agent to stop and explain a bad test but gives it no flag marker. v4 had no such
+replies (its only no-code attempts were the 18 cut-off ones), so v4 is unaffected.
+
+Fields for analysis: every attempt has `truncated` (hit max_tokens, an unfinished reply rather than
+a real test failure) and every confidence reading has `point` and `after_attempt`. Each run also
+has `n_truncated_attempts`.
+
 ## Quick start
 
 You need Python 3.11 or newer.
